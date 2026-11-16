@@ -45,6 +45,7 @@ public class JsonSave : MonoBehaviour
         //sr.Close();
 
         _jsonData = JsonUtility.FromJson<JSONData>(File.ReadAllText(path));
+        
     }
 }
 
@@ -52,5 +53,7 @@ public class JsonSave : MonoBehaviour
 public class JSONData
 {
     public string name;
-    public float hp;
+    public string GUID;
+    public VectorToken position;
+    public VectorToken rotation;
 }
