@@ -56,7 +56,9 @@ public class GUIDObjectToken
 [System.Serializable]
 public class VectorToken
 {
-    private float _x, _y, _z;
+    [SerializeField] private float _x;
+    [SerializeField] private float _y;
+    [SerializeField] private float _z;
 
     public Vector3 GetVector { get { return new Vector3(_x, _y, _z); }  }
 

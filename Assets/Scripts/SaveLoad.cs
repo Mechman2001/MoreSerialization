@@ -14,7 +14,12 @@ public static class SaveLoad
 
         string path = Directory.GetCurrentDirectory() + "\\GameData\\" + fileName + ".json";
 
-        File.WriteAllText(path, JsonUtility.ToJson(data, true));
+        //Encrypted
+        string json = JsonUtility.ToJson(data);
+        File.WriteAllText(path, Encryption.Encrypt(json));
+
+        //Unencrypted
+        //File.WriteAllText(path, JsonUtility.ToJson(data, true));
 
         Debug.Log(path);
     }
@@ -25,7 +30,12 @@ public static class SaveLoad
 
         if (File.Exists(path))
         {
-            GameData data = JsonUtility.FromJson<GameData>(File.ReadAllText(path));
+            //Encrypted 
+            string decrypt = Encryption.Decrypt(File.ReadAllText(path));
+            GameData data = JsonUtility.FromJson<GameData>(decrypt);
+
+            //Unencrypted SLOP
+            //GameData data = JsonUtility.FromJson<GameData>(File.ReadAllText(path));
 
             return data;
         }
